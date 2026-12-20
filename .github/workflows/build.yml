@@ -1,0 +1,15 @@
+name: Build Spoofer Max GUI
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - run: cl /EHsc /O2 /DUNICODE /D_UNICODE /DNOMINMAX main_gui.cpp /Fe:spoofer_max_gui.exe /link user32.lib comctl32.lib gdi32.lib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spoofer_max_gui
+          path: spoofer_max_gui.exe
